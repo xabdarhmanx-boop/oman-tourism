@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اكتشف عُمان</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4efe4;--card:#fffdf8;--ink:#2e2a24;--muted:#6d6254;--red:#8e2f2a;--green:#2f6650;--gold:#b98a3e;--p:rgba(185,138,62,.13)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#1b1814;--card:#28231d;--ink:#f0e9da;--muted:#b9ad98;--red:#e08a7f;--green:#86c2a5;--gold:#d3a95f;--p:rgba(211,169,95,.09)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;line-height:1.7;background-color:var(--bg);background-image:linear-gradient(45deg,var(--p) 25%,transparent 25% 75%,var(--p) 75%),linear-gradient(-45deg,var(--p) 25%,transparent 25% 75%,var(--p) 75%);background-size:44px 44px}
+header{background:#6f2420;color:#fff;text-align:center;padding:36px 16px;border-bottom:10px double #d3a95f}
+h1{margin:0;font-size:clamp(2.2rem,7vw,3.4rem);font-weight:800}
+header p{margin:4px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px;background:var(--card)}
+nav a{color:var(--green);text-decoration:none;padding:3px 12px;border:1px solid var(--gold);border-radius:8px}
+nav a[aria-current]{background:#2f6650;color:#fff}
+main{max-width:1100px;margin:auto;padding:20px 16px}
+h2{color:var(--red);font-size:1.8rem;margin:8px 0}
+h3{color:var(--green);margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:90px 90px 12px 12px;overflow:hidden;color:inherit;text-decoration:none;text-align:center}
+.pic{height:170px;background:linear-gradient(#e9c98a 45%,#a8673f 46% 70%,#2f6650 71%);background-size:cover;background-position:center}
+.card div+div{padding:10px 14px}
+.card h4{margin:0;font-size:1.2rem}
+.card p{margin:4px 0;color:var(--muted)}
+ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+li{background:var(--card);border:1px solid var(--gold);border-radius:8px;padding:6px 16px}
+footer{text-align:center;color:var(--muted);padding:20px}
+a:focus-visible{outline:3px solid var(--gold)}
+h1,h2,h3{font-family:Amiri,serif}
+header{padding:90px 16px 70px;background:#4a1714 center/cover}
+h1{font-size:clamp(3rem,10vw,5.5rem);text-shadow:0 3px 14px #000a}
+nav{position:sticky;top:0;z-index:2;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;box-shadow:0 4px 16px #0002}
+nav a{white-space:nowrap}
+.card{box-shadow:0 8px 24px #3a1c0c22;transition:transform .25s}
+a.card:hover{transform:translateY(-6px)}
+.pic{height:210px}
+.tools{text-align:center;margin:6px 0 18px}
+input{font:1.05rem Tajawal,Tahoma,sans-serif;width:min(420px,100%);padding:10px 18px;border:1px solid var(--gold);border-radius:30px;background:var(--card);color:var(--ink)}
+.fav{font:500 1rem Tajawal,Tahoma,sans-serif;background:var(--card);color:var(--red);border:1px solid var(--gold);border-radius:30px;padding:7px 18px;cursor:pointer}
+.best{background:var(--card);border-inline-start:5px solid var(--gold);padding:10px 16px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+iframe{width:100%;height:340px;border:1px solid var(--gold);border-radius:14px}
+li a,.card a{color:var(--green)}
+#theme{position:absolute;top:12px;left:12px}
+header{position:relative}
+.act{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin-top:6px}
+.act button,#theme{font:500 .9rem Tajawal,Tahoma,sans-serif;border:1px solid var(--gold);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px;cursor:pointer}
+.act button[aria-pressed="true"]{background:#8e2f2a;color:#fff}
+select{font:1rem Tajawal,Tahoma,sans-serif;width:100%;padding:8px;margin-bottom:10px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--gold)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gal img{width:100%;height:130px;object-fit:cover;border-radius:10px;cursor:pointer}
+dialog{border:0;border-radius:12px;padding:8px;max-width:92vw;background:var(--card)}
+dialog img{max-width:100%;max-height:80vh;display:block}
+</style>
+</head>
+<body>
+<header><button id="theme" type="button">الوضع الليلي</button><h1>اكتشف عُمان</h1><p>محافظات السلطنة وولاياتها، بين التراث والطبيعة</p></header>
+<nav id="nav" aria-label="المحافظات"></nav>
+<main id="main"></main>
+<dialog id="big" onclick="this.close()"><img alt="صورة مكبرة"></dialog>
+<footer>تأكد من أوقات الزيارة وحالة الطرق والطقس قبل رحلتك.</footer>
+<script>
+// [الرمز, الاسم, النبذة, الولايات, المعالم]
+const G=[
+["muscat","مسقط","العاصمة، تجمع البحر والأسواق العريقة.","مسقط,مطرح,بوشر,السيب,العامرات,قريات","جامع السلطان قابوس الأكبر,سوق مطرح,قلعتا الجلالي والميراني"],
+["dhofar","ظفار","أرض اللبان وموسم الخريف الأخضر.","صلالة,طاقة,مرباط,رخيوت,ثمريت,ضلكوت,المزيونة,مقشن,شليم وجزر الحلانيات,سدح","وادي دربات,شاطئ المغسيل,البليد الأثرية"],
+["musandam","مسندم","خلجان جبلية تطل على مضيق هرمز.","خصب,دبا,بخا,مدحا","خور شم,قلعة خصب,جبل حارم"],
+["buraimi","البريمي","بوابة تاريخية في شمال غرب عُمان.","البريمي,محضة,السنينة","حصن الخندق,حصن الحلة,وادي محضة"],
+["dakhiliyah","الداخلية","قلاع وحارات قديمة وجبال شاهقة.","نزوى,بهلاء,منح,الحمراء,أدم,إزكي,سمائل,بدبد,الجبل الأخضر","قلعة نزوى,قلعة بهلاء,الجبل الأخضر"],
+["n-batinah","شمال الباطنة","ساحل ممتد وتاريخ بحري.","صحار,شناص,لوى,صحم,الخابورة,السويق","قلعة صحار,كورنيش صحار,وادي حيبي"],
+["s-batinah","جنوب الباطنة","حصون وعيون ماء وواحات.","الرستاق,العوابي,نخل,وادي المعاول,بركاء,المصنعة","قلعة الرستاق,قلعة نخل,عين الثوارة"],
+["s-sharqiyah","جنوب الشرقية","سفن خشبية وسواحل السلاحف.","صور,الكامل والوافي,جعلان بني بو حسن,جعلان بني بو علي,مصيرة","وادي شاب,رأس الجنز,مصانع السفن في صور"],
+["n-sharqiyah","شمال الشرقية","رمال ذهبية وأودية دائمة الجريان.","إبراء,المضيبي,بدية,القابل,وادي بني خالد,دماء والطائيين,سناو","رمال الشرقية,وادي بني خالد,حارة المنزفة"],
+["dhahirah","الظاهرة","آثار قديمة وحياة بدوية أصيلة.","عبري,ينقل,ضنك","مدافن بات,حصن عبري,حصن السليف"],
+["wusta","الوسطى","صحارى واسعة وسواحل بكر.","هيماء,محوت,الدقم,الجازر","حديقة الصخور بالدقم,محمية الكائنات الحية والفطرية,شواطئ محوت"]
+];
+// صور حقيقية من ويكيبيديا (تحتاج إلى الإنترنت)
+const W={muscat:"Sultan Qaboos Grand Mosque",dhofar:"Salalah",musandam:"Khasab",buraimi:"Al-Buraimi",dakhiliyah:"Nizwa Fort","n-batinah":"Sohar","s-batinah":"Nakhal Fort","s-sharqiyah":"Sur, Oman","n-sharqiyah":"Wahiba Sands|Sharqiya Sands|Wadi Bani Khalid",dhahirah:"Archaeological Sites of Bat, Al-Khutm and Al-Ayn",wusta:"Duqm|Arabian oryx"};
+const photo={};
+const best=k=>k==="dhofar"?"موسم الخريف، من أواخر يونيو إلى سبتمبر.":k==="dakhiliyah"?"من أكتوبر إلى مارس، والجبل الأخضر لطيف صيفًا أيضًا.":"من أكتوبر إلى مارس، حين يعتدل الطقس.";
+let favs=[];try{favs=JSON.parse(localStorage.getItem("favs"))||[]}catch(e){}
+function toggle(k){favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];try{localStorage.setItem("favs",JSON.stringify(favs))}catch(e){}render()}
+function find(q){query=q;q=q.trim();
+ document.querySelectorAll('a.card').forEach(c=>{const g=G.find(x=>"#"+x[0]===c.hash);c.style.display=(g[1]+g[3]+g[4]).includes(q)?"":"none"});
+ document.getElementById("results").innerHTML=q?all().filter(x=>x.n.includes(q)).map(x=>card(x.f,x.n)).join(""):""}
+// [مركز المحافظة, تجارب مقترحة]
+const E={muscat:["مسقط","التنزه على كورنيش مطرح,زيارة دار الأوبرا السلطانية,رحلة بحرية إلى جزر الديمانيات من السيب أو بركاء"],dhofar:["صلالة","التجول بين مزارع النارجيل,زيارة أرض اللبان في وادي دوكة,مشاهدة عيون الخريف"],musandam:["خصب","رحلة بالقارب التقليدي في الأخوار,الغوص السطحي,جولة جبلية بسيارة دفع رباعي"],buraimi:["البريمي","زيارة السوق القديم,التجول في الأودية,استكشاف الحصون"],dakhiliyah:["نزوى","حضور سوق الجمعة في نزوى,زيارة مسفاة العبريين,دخول كهف الهوتة"],"n-batinah":["صحار","التنزه على كورنيش صحار,زيارة أسواق السمك,استكشاف الأودية"],"s-batinah":["الرستاق","زيارة العيون المائية,التجول بين مزارع نخل,استكشاف وادي بني عوف"],"s-sharqiyah":["صور","مشاهدة السلاحف برأس الجنز مع مرشد,زيارة مصانع السفن,السير في وادي شاب"],"n-sharqiyah":["إبراء","التخييم في الرمال,السباحة في وادي بني خالد,ركوب الإبل"],dhahirah:["عبري","زيارة مدافن بات,التسوق في سوق عبري,جولة في الحارات القديمة"],wusta:["هيماء","زيارة حديقة الصخور,صيد السمك,التخييم على الساحل"]};
+const map=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+"، عمان");
+let rates={},query="";try{rates=JSON.parse(localStorage.getItem("rates"))||{}}catch(e){}
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function rate(n,v){rates[n]=v;save("rates",rates);render()}
+const act=n=>`<div class="act"><button aria-pressed="${favs.includes(n)}" onclick="toggle('${n}')">${favs.includes(n)?"في المفضلة":"أضف للمفضلة"}</button></div><div class="act" role="group" aria-label="تقييمك">تقييمك: ${[1,2,3,4,5].map(v=>`<button aria-pressed="${rates[n]===v}" onclick="rate('${n}',${v})">${v}</button>`).join("")}</div>`;
+const card=(f,n)=>`<article class="card">${pic(f,n)}<div><h4>${n}</h4><a href="${map(n)}" target="_blank" rel="noopener">الموقع على الخريطة</a>${act(n)}</div></article>`;
+const all=()=>G.flatMap(g=>g[4].split(",").map((n,i)=>({n,g,f:g[0]+"-"+(i+1)})));
+const embed=q=>"https://maps.google.com/maps?q="+encodeURIComponent(q+"، عمان")+"&hl=ar&output=embed";
+function zoom(src){const d=document.getElementById("big");d.querySelector("img").src=src;d.showModal()}
+function gallery(g){const src=[...g[4].split(",").map((n,i)=>[`images/${g[0]}-${i+1}.jpg`,photo[n]]),...[1,2,3,4,5,6].map(i=>[`images/${g[0]}-g${i}.jpg`])];
+return `<h3>معرض الصور</h3><div class="gal">${src.map(([a,b])=>`<img alt="صورة من ${g[1]}" src="${a}" onclick="zoom(this.src)" onerror="${b?`this.onerror=()=>this.remove();this.src='${b.replace(/'/g,"%27")}'`:"this.remove()"}">`).join("")}</div>`}
+const main=document.getElementById("main"),nav=document.getElementById("nav");
+nav.innerHTML=`<a href="#home">الرئيسية</a>`+G.map(g=>`<a href="#${g[0]}">${g[1]}</a>`).join("");
+// الصور: ضع ملفاتك في مجلد images بجانب هذا الملف
+const pic=(f,n)=>`<div class="pic" style="background-image:url('images/${f}.jpg'),${photo[n||f]?`url('${photo[n||f]}'),`:''}linear-gradient(#e9c98a 45%,#a8673f 46% 70%,#2f6650 71%)"></div>`;
+function render(){
+ const g=G.find(x=>x[0]===location.hash.slice(1));
+ main.innerHTML=g?
+ `<h2>محافظة ${g[1]}</h2><p>${g[2]}</p><button class="fav" onclick="toggle('${g[0]}')">${favs.includes(g[0])?"إزالة من المفضلة":"أضف إلى المفضلة"}</button><p class="best"><b>أفضل وقت للزيارة:</b> ${best(g[0])}</p>${photo[g[0]]?`<p><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(W[g[0]])}">مصدر الصورة: ويكيبيديا</a></p>`:""}<div class="grid">${`<article class="card">${pic(g[0])}</article>`}</div><h3>أبرز المعالم</h3><div class="grid">${g[4].split(",").map((n,i)=>card(g[0]+"-"+(i+1),n)).join("")}</div>${gallery(g)}<h3>تجارب مقترحة</h3><ul>${E[g[0]][1].split(",").map(t=>`<li>${t}</li>`).join("")}</ul><h3>الموقع</h3><p>مركز المحافظة: <b>${E[g[0]][0]}</b></p><iframe title="خريطة ${g[1]}" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent("محافظة "+g[1]+"، عمان")}&hl=ar&output=embed"></iframe><h3>الولايات (اضغط لعرض الموقع)</h3><ul>${g[3].split(",").map(w=>`<li><a href="${map("ولاية "+w)}" target="_blank" rel="noopener">${w}</a></li>`).join("")}</ul>`:
+ `<div class="tools"><input aria-label="بحث" placeholder="ابحث عن محافظة أو ولاية أو معلم" oninput="find(this.value)"></div><div id="results" class="grid"></div><h2>المحافظات</h2><div class="grid">${G.map(x=>`<a class="card" href="#${x[0]}">${pic(x[0])}<div><h4>${x[1]}${favs.includes(x[0])?" (مفضلة)":""}</h4><p>${x[2]}</p></div></a>`).join("")}</div><h3>المفضلة</h3><div class="grid">${all().filter(x=>favs.includes(x.n)).map(x=>card(x.f,x.n)).join("")||"<p>لم تضف أي مكان بعد.</p>"}</div><h3>خريطة المواقع السياحية</h3><select aria-label="اختر مكانًا" onchange="document.getElementById('bigmap').src=embed(this.value)">${all().map(x=>`<option value="${x.n}">${x.n} (${x.g[1]})</option>`).join("")}</select><iframe id="bigmap" title="خريطة المواقع" loading="lazy" src="${embed(all()[0].n)}"></iframe><h3>قبل أن تزور عُمان</h3><ul><li>العملة: الريال العماني</li><li>طوارئ الشرطة والإسعاف: 9999</li><li>جرّب الشواء العماني والمشاكيك والحلوى العمانية</li><li>ارتدِ لباسًا محتشمًا في الأماكن الدينية والتراثية</li><li>لا تعبر الأودية أثناء جريانها</li></ul>`;
+ nav.querySelectorAll("a").forEach(a=>a.hash==="#"+(g?g[0]:"home")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ 
+}
+const th=document.getElementById("theme");
+function theme(t){document.documentElement.dataset.theme=t;th.textContent=t==="dark"?"الوضع النهاري":"الوضع الليلي"}
+let t0=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";try{t0=localStorage.getItem("theme")||t0}catch(e){}
+theme(t0);th.onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";theme(t);try{localStorage.setItem("theme",t)}catch(e){}};
+addEventListener("hashchange",()=>{query="";render();scrollTo(0,0)});render();
+Object.entries(W).forEach(async([k,titles])=>{for(const t of titles.split("|")){try{
+ const j=await(await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t))).json();
+ if(!j.thumbnail)continue;photo[k]=j.thumbnail.source;W[k]=t;
+ if(k==="dakhiliyah")document.querySelector("header").style.backgroundImage=`linear-gradient(#0005,#0008),url('${photo[k]}')`;
+ if(!query)render();return;
+}catch(e){}}});
+// صور المعالم: عناوين مقالات ويكيبيديا المحتملة، مفصولة بعلامة |
+const L={"جامع السلطان قابوس الأكبر":"Sultan Qaboos Grand Mosque","سوق مطرح":"Muttrah Souq|Muttrah","قلعتا الجلالي والميراني":"Al Jalali Fort|Al Mirani Fort","وادي دربات":"Wadi Darbat","شاطئ المغسيل":"Mughsail","البليد الأثرية":"Al-Baleed Archaeological Park|Al-Balid","خور شم":"Khor ash Sham|Musandam Peninsula","قلعة خصب":"Khasab Castle|Khasab Fort","جبل حارم":"Jebel Harim","حصن الخندق":"Al Khandaq Fort|Al-Buraimi","قلعة نزوى":"Nizwa Fort","قلعة بهلاء":"Bahla Fort","الجبل الأخضر":"Jebel Akhdar (Oman)","قلعة صحار":"Sohar Fort|Sohar","قلعة الرستاق":"Rustaq Fort|Rustaq","قلعة نخل":"Nakhal Fort","عين الثوارة":"Nakhal","وادي شاب":"Wadi Shab","رأس الجنز":"Ras al Jinz|Ras al-Jinz","مصانع السفن في صور":"Sur, Oman","رمال الشرقية":"Sharqiya Sands","وادي بني خالد":"Wadi Bani Khalid","مدافن بات":"Archaeological Sites of Bat, Al-Khutm and Al-Ayn","حصن السليف":"As Sulaif|Ibri","حصن عبري":"Ibri","حديقة الصخور بالدقم":"Duqm","محمية الكائنات الحية والفطرية":"Arabian Oryx Sanctuary"};
+Object.entries(L).forEach(async([n,titles])=>{
+ for(const t of titles.split("|")){try{
+  const j=await(await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t))).json();
+  if(j.thumbnail){photo[n]=j.thumbnail.source;if(!query)render();return}
+ }catch(e){}}
+});
+</script>
+</body>
+</html>
